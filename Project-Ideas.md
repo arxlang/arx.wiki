@@ -88,7 +88,7 @@ These tasks can be created as GitHub issues for the project.
   Design the first public API before implementing too much behavior.
   Suggested modules:
 
-  ```text
+```text
   pyarx/
     __init__.py
     api.py
@@ -99,7 +99,7 @@ These tasks can be created as GitHub issues for the project.
     values.py
     errors.py
     testing.py
-````
+```
 
 Suggested public classes and functions:
 

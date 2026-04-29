@@ -43,26 +43,21 @@ Contributor Covenant Code of Conduct: repository code of conduct file. :contentR
   multi-architecture target code generation. The README describes native list
   and tensor abstractions, with runtime support backed internally by IRx.
   :contentReference[oaicite:3]{index=3}
-
 - The Arx repository is already a monorepo with package directories under
   `packages/`: `packages/astx`, `packages/irx`, and `packages/arx`.
   :contentReference[oaicite:4]{index=4}
-
 - The root development workflow already supports package-specific commands such
   as `makim arx.unittests`, `makim astx.unittests`, `makim irx.unittests`,
   `makim all.lint`, and `makim docs.build`. :contentReference[oaicite:5]{index=5}
-
 - The current language surface already includes several features that are useful
   for a Python bridge, including public collection forms such as `list[...]` and
   `tensor[...]`, Arrow-backed tensor runtime ownership in IRx, bundled standard
   library support under the `stdlib` namespace, compiler-provided builtins such
   as `range`, assertion statements, and the `arx test` subcommand.
   :contentReference[oaicite:6]{index=6}
-
 - The repository uses Python tooling such as Poetry, pytest, ruff, mypy, mkdocs,
   mkdocstrings, Jupyter-related development dependencies, and strict mypy
   settings in the root `pyproject.toml`. :contentReference[oaicite:7]{index=7}
-
 - There is currently no dedicated `packages/pyarx` package in the monorepo.
   `pyarx` would fill the gap between the compiler internals and Python users who
   want a clean library API.
@@ -72,7 +67,6 @@ Contributor Covenant Code of Conduct: repository code of conduct file. :contentR
 These tasks can be created as GitHub issues for the project.
 
 - **Issue 1: Create the initial `packages/pyarx` package structure**
-
   Create a new package under `packages/pyarx` following the monorepo conventions
   already used by `packages/astx`, `packages/irx`, and `packages/arx`.
 
@@ -91,9 +85,7 @@ These tasks can be created as GitHub issues for the project.
   - Document the package purpose in the root README or docs navigation.
 
 - **Issue 2: Define the public Python API design for `pyarx`**
-
   Design the first public API before implementing too much behavior.
-
   Suggested modules:
 
   ```text
@@ -141,28 +133,18 @@ result = compiled.run()
 The design should clearly separate:
 
 * source parsing
-
 * AST inspection
-
 * semantic checks
-
 * IR/lowering
-
 * compilation
-
 * execution
-
 * diagnostics
-
 * Python value conversion
 
 * **Issue 3: Implement source parsing helpers**
-
   Add a high-level API that lets Python users parse Arx source code without
   needing to know the internal parser layout.
-
   Suggested functions:
-
   ```python
   def parse_source(
       source: str,
@@ -181,7 +163,6 @@ The design should clearly separate:
   * Expose syntax errors as `pyarx.DiagnosticsError` or a similar public error.
   * Avoid exposing unstable internal parser classes directly unless they are
     intentionally part of the public API.
-
 * **Issue 4: Implement AST inspection wrappers**
 
   Provide a small Python-friendly wrapper around ASTx/Arx AST structures.
@@ -590,44 +571,30 @@ The design should clearly separate:
 ### Expected Outcomes
 
 * A new `packages/pyarx` package exists inside the Arx monorepo.
-
 * Python users can install or import `pyarx` and use it as the official
   programmatic API for Arx.
-
 * Users can parse Arx source code from Python strings or files.
-
 * Users can inspect basic AST/module information without depending directly on
   unstable internal compiler structures.
-
 * Users can compile Arx source code from Python.
-
 * Users can run Arx programs from Python and capture structured execution
   results.
-
 * Users get structured diagnostics instead of raw CLI output.
-
 * Users can load Arx project configuration from Python.
-
 * Users can write Python tests that compile or run Arx snippets.
-
 * The package has typed public APIs, useful docstrings, and strict typing
   compatibility.
-
 * The package includes unit tests and integration tests across Arx, ASTx, and
   IRx.
-
 * Documentation explains installation, quickstart usage, API design,
   limitations, examples, and future plans.
-
 * The implementation respects package boundaries:
-
   * ASTx owns AST structures and generic AST utilities.
   * IRx owns IR, lowering, backend-facing structures, and runtime integration.
   * Arx owns frontend/compiler behavior, parser integration, diagnostics, CLI,
     and source-level language features.
   * pyarx owns Python-facing ergonomics, stable wrappers, result objects,
     testing helpers, notebook-friendly display, and interop utilities.
-
 * The package is integrated into the monorepo build, test, lint, docs, and
   release workflows.
 
@@ -663,45 +630,33 @@ The design should clearly separate:
     * willingness to document limitations clearly
 
 * Duration: 350 hours
-
 * Complexity: High
-
-* Potential Mentor(s): Ivan Ogasawara, Arx maintainers
+* Size: Large
+* Potential Mentor(s): Yuvi Mittal, Ivan Ogasawara
 
 ### References
 
 * Arx repository and README: current monorepo layout, compiler goals, package
   structure, workflow, language/runtime notes, and testing command.
   ([[GitHub](https://github.com/arxlang/arx)][1])
-
 * Arx repository license: Apache License 2.0. ([[GitHub](https://github.com/arxlang/arx/blob/main/LICENSE)][4])
-
 * Arx repository code of conduct: Contributor Covenant Code of Conduct.
   ([[GitHub](https://github.com/arxlang/arx/blob/main/CODE_OF_CONDUCT.md)][5])
-
 * Arx root `pyproject.toml`: current Python packaging, dependencies, pytest,
   ruff, mypy, docs tooling, and strict typing configuration.
   ([[GitHub](https://github.com/arxlang/arx/blob/main/pyproject.toml)][3])
-
 * Arx releases: recent language/project changes such as `.arxproject.toml`
   `requires-arx`, type aliases, typing builtins, dataframe/series work, tensors,
   NDArray/tensor evolution, and stdlib work. ([[GitHub](https://github.com/arxlang/arx/releases?utm_source=chatgpt.com)][2])
-
 * Python Packaging User Guide: useful reference for packaging and distributing
   Python projects.
-
 * pytest documentation: useful reference for testing helpers and fixtures.
-
 * mypy documentation: useful reference for typed public APIs.
-
 * Ruff documentation: useful reference for linting and formatting.
-
 * MkDocs and mkdocstrings documentation: useful references for documentation
   integration.
-
 * Jupyter rich display documentation: useful reference for notebook-friendly
   object display.
-
 * Apache Arrow documentation: useful future reference for tensor/dataframe
   interop if `pyarx` grows beyond subprocess-based execution.
 

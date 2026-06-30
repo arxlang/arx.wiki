@@ -391,6 +391,29 @@ pure Python function
 
 Once this foundation is stable, the project can grow toward richer data structures and scientific computing workflows.
 
+<html><head></head><body><h3>Issue Resolution Plan</h3>
+Week | Issues to Resolve | Expected Result
+-- | -- | --
+Week 1 | Proposed Issue 1: Create the packages/arxjit packageProposed Issue 2: Design the first @jit decorator API | The new arxjit package exists in the monorepo with initial packaging, tests, documentation structure, and a clear public API design.
+Week 2 | Proposed Issue 3: Implement Python function source extractionProposed Issue 4: Define and validate the supported pure-Python subset | Decorated Python functions can be extracted, parsed into Python AST, and validated against the first supported subset of pure built-in Python.
+Week 3 | Proposed Issue 5: Implement Python AST to ASTx lowering | Simple pure-Python functions can be lowered from Python AST into ASTx, including arguments, scalar constants, variables, assignments, arithmetic expressions, and return statements.
+Week 4 | Proposed Issue 6: Integrate arxjit with pyirx | Generated ASTx can be passed to pyirx and compiled through the existing Arx compiler stack. Basic numeric functions with conditionals and loops can compile successfully.
+Week 5 | Proposed Issue 7: Build the Python runtime call bridgeProposed Issue 8: Implement function specializationProposed Issue 9: Implement caching | Compiled functions can be called from Python. Explicit-signature specializations are reused, and both in-memory and optional file-based caching are available.
+Week 6 | Proposed Issue 10: Add diagnostics and debug toolsProposed Issue 11: Add examplesProposed Issue 12: Add testsProposed Issue 13: Add documentationProposed Issue 14: Add initial benchmarks | The package is documented, tested, benchmarked, and polished. Users can understand the supported subset, run examples, inspect debug output, and evaluate early performance behavior.
+
+</body></html><html><head></head><body><h3>Issue Resolution Plan</h3>
+Week | Issues to Resolve | Expected Result
+-- | -- | --
+Week 1 | Proposed Issue 1: Create the packages/arxjit packageProposed Issue 2: Design the first @jit decorator API | The new arxjit package exists in the monorepo with initial packaging, tests, documentation structure, and a clear public API design.
+Week 2 | Proposed Issue 3: Implement Python function source extractionProposed Issue 4: Define and validate the supported pure-Python subset | Decorated Python functions can be extracted, parsed into Python AST, and validated against the first supported subset of pure built-in Python.
+Week 3 | Proposed Issue 5: Implement Python AST to ASTx lowering | Simple pure-Python functions can be lowered from Python AST into ASTx, including arguments, scalar constants, variables, assignments, arithmetic expressions, and return statements.
+Week 4 | Proposed Issue 6: Integrate arxjit with pyirx | Generated ASTx can be passed to pyirx and compiled through the existing Arx compiler stack. Basic numeric functions with conditionals and loops can compile successfully.
+Week 5 | Proposed Issue 7: Build the Python runtime call bridgeProposed Issue 8: Implement function specializationProposed Issue 9: Implement caching | Compiled functions can be called from Python. Explicit-signature specializations are reused, and both in-memory and optional file-based caching are available.
+Week 6 | Proposed Issue 10: Add diagnostics and debug toolsProposed Issue 11: Add examplesProposed Issue 12: Add testsProposed Issue 13: Add documentationProposed Issue 14: Add initial benchmarks | The package is documented, tested, benchmarked, and polished. Users can understand the supported subset, run examples, inspect debug output, and evaluate early performance behavior.
+
+</body></html>
+
+
 ---
 
 * Duration: 350 hours

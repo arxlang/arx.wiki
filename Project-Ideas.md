@@ -293,7 +293,7 @@ The first version should be intentionally limited. It should compile pure built-
 
 ### Timeline
 
-#### Week 1: Project Setup and API Design
+#### Sprint 1: Project Setup and API Design
 
 * Study the current Arx monorepo structure.
 * Study ASTx and pyirx examples.
@@ -303,7 +303,7 @@ The first version should be intentionally limited. It should compile pure built-
 * Define the first supported scalar types and signature format.
 * Write the first design notes for the Python AST to ASTx pipeline.
 
-#### Week 2: Source Extraction and Python AST Validation
+#### Sprint 2: Source Extraction and Python AST Validation
 
 * Implement decorated function source extraction.
 * Parse decorated functions using Python’s built-in `ast` module.
@@ -313,7 +313,7 @@ The first version should be intentionally limited. It should compile pure built-
 * Add clear errors for unsupported syntax.
 * Add tests for source extraction and AST validation.
 
-#### Week 3: Python AST to ASTx Lowering
+#### Sprint 3: Python AST to ASTx Lowering
 
 * Implement the first Python AST to ASTx visitor.
 * Support function definitions, arguments, constants, variables, assignments, arithmetic expressions, and return statements.
@@ -321,7 +321,7 @@ The first version should be intentionally limited. It should compile pure built-
 * Add tests for expression lowering and simple function lowering.
 * Add debug output for generated Python AST and ASTx.
 
-#### Week 4: Control Flow and pyirx Integration
+#### Sprint 4: Control Flow and pyirx Integration
 
 * Add support for conditionals.
 * Add support for `while` loops.
@@ -330,7 +330,7 @@ The first version should be intentionally limited. It should compile pure built-
 * Compile simple functions through the Arx stack.
 * Add integration tests for numeric functions with branching and loops.
 
-#### Week 5: Runtime Bridge, Specialization, and Caching
+#### Sprint 5: Runtime Bridge, Specialization, and Caching
 
 * Expose compiled functions as Python-callable wrappers.
 * Add scalar argument conversion.
@@ -340,7 +340,7 @@ The first version should be intentionally limited. It should compile pure built-
 * Add optional file-based caching with stable cache keys.
 * Add tests for repeated calls, cache hits, cache misses, and source changes.
 
-#### Week 6: Documentation, Benchmarks, and Final Polish
+#### Sprint 6: Documentation, Benchmarks, and Final Polish
 
 * Add user documentation for the `@jit` API.
 * Document supported and unsupported Python features.
@@ -388,31 +388,6 @@ pure Python function
 → pyirx
 → compiled callable
 ```
-
-Once this foundation is stable, the project can grow toward richer data structures and scientific computing workflows.
-
-<html><head></head><body><h3>Issue Resolution Plan</h3>
-Week | Issues to Resolve | Expected Result
--- | -- | --
-Week 1 | Proposed Issue 1: Create the packages/arxjit package. Proposed Issue 2: Design the first @jit decorator API | The new arxjit package exists in the monorepo with initial packaging, tests, documentation structure, and a clear public API design.
-Week 2 | Proposed Issue 3: Implement Python function source extraction. Proposed Issue 4: Define and validate the supported pure-Python subset | Decorated Python functions can be extracted, parsed into Python AST, and validated against the first supported subset of pure built-in Python.
-Week 3 | Proposed Issue 5: Implement Python AST to ASTx lowering | Simple pure-Python functions can be lowered from Python AST into ASTx, including arguments, scalar constants, variables, assignments, arithmetic expressions, and return statements.
-Week 4 | Proposed Issue 6: Integrate arxjit with pyirx | Generated ASTx can be passed to pyirx and compiled through the existing Arx compiler stack. Basic numeric functions with conditionals and loops can compile successfully.
-Week 5 | Proposed Issue 7: Build the Python runtime call bridge. Proposed Issue 8: Implement function specialization. Proposed Issue 9: Implement caching | Compiled functions can be called from Python. Explicit-signature specializations are reused, and both in-memory and optional file-based caching are available.
-Week 6 | Proposed Issue 10: Add diagnostics and debug tools. Proposed Issue 11: Add examples. Proposed Issue 12: Add tests. Proposed Issue 13: Add documentation. Proposed Issue 14: Add initial benchmarks | The package is documented, tested, benchmarked, and polished. Users can understand the supported subset, run examples, inspect debug output, and evaluate early performance behavior.
-
-### Issue Resolution Plan
-
-Week | Issues to Resolve | Expected Result
--- | -- | --
-Sprint 1 | Proposed Issue 1: Create the packages/arxjit packageProposed Issue 2: Design the first @jit decorator API | The new arxjit package exists in the monorepo with initial packaging, tests, documentation structure, and a clear public API design.
-Sprint 2 | Proposed Issue 3: Implement Python function source extractionProposed Issue 4: Define and validate the supported pure-Python subset | Decorated Python functions can be extracted, parsed into Python AST, and validated against the first supported subset of pure built-in Python.
-Sprint 3 | Proposed Issue 5: Implement Python AST to ASTx lowering | Simple pure-Python functions can be lowered from Python AST into ASTx, including arguments, scalar constants, variables, assignments, arithmetic expressions, and return statements.
-Sprint 4 | Proposed Issue 6: Integrate arxjit with pyirx | Generated ASTx can be passed to pyirx and compiled through the existing Arx compiler stack. Basic numeric functions with conditionals and loops can compile successfully.
-Sprint 5 | Proposed Issue 7: Build the Python runtime call bridgeProposed Issue 8: Implement function specializationProposed Issue 9: Implement caching | Compiled functions can be called from Python. Explicit-signature specializations are reused, and both in-memory and optional file-based caching are available.
-Sprint 6 | Proposed Issue 10: Add diagnostics and debug toolsProposed Issue 11: Add examplesProposed Issue 12: Add testsProposed Issue 13: Add documentationProposed Issue 14: Add initial benchmarks | The package is documented, tested, benchmarked, and polished. Users can understand the supported subset, run examples, inspect debug output, and evaluate early performance behavior.
-
-
 ---
 
 * Duration: 350 hours
